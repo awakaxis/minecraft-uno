@@ -17,10 +17,10 @@ import org.jetbrains.annotations.Nullable;
 public class UnoCommonClient {
 
     public static void init() {
-        BlockEntityRenderers.register(UnoRegistry.BlockEntities.CARD_DECK_BLOCK_ENTITY, CardDeckRenderer::new);
-        EntityRenderers.register(UnoRegistry.EntityTypes.PLAYING_DECK, PlayingDeckRenderer::new);
+        BlockEntityRenderers.register(UnoRegistry.BlockEntities.CARD_DECK_BLOCK_ENTITY.get(), CardDeckRenderer::new);
+        EntityRenderers.register(UnoRegistry.EntityTypes.PLAYING_DECK.get(), PlayingDeckRenderer::new);
 
-        ItemProperties.register(UnoRegistry.Items.UNO_CARD, UnoCommon.id("card_index"), new ClampedItemPropertyFunction() {
+        ItemProperties.register(UnoRegistry.Items.UNO_CARD.get(), UnoCommon.id("card_index"), new ClampedItemPropertyFunction() {
             @Override
             public float call(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
                 return unclampedCall(stack, level, entity, seed);
@@ -29,7 +29,7 @@ public class UnoCommonClient {
             @Override
             public float unclampedCall(ItemStack itemStack, @Nullable ClientLevel clientLevel, @Nullable LivingEntity livingEntity, int i) {
                 return (livingEntity != null && !livingEntity.equals(Minecraft.getInstance().player)) ?
-                        0 : itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX, 0);
+                        0 : itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), 0);
             }
         });
     }

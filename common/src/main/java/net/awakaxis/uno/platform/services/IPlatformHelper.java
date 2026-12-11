@@ -1,5 +1,16 @@
 package net.awakaxis.uno.platform.services;
 
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import java.util.function.Supplier;
+
 public interface IPlatformHelper {
 
     /**
@@ -33,4 +44,14 @@ public interface IPlatformHelper {
 
         return isDevelopmentEnvironment() ? "development" : "production";
     }
+
+    <T> Supplier<DataComponentType<T>> registerDataComponentType(ResourceLocation resourceLocation, DataComponentType<T> dataComponentType);
+
+    Supplier<Item> registerItem(ResourceLocation resourceLocation, Supplier<Item> itemSupplier);
+
+    Supplier<Block> registerBlock(ResourceLocation resourceLocation, Supplier<Block> blockSupplier);
+
+    <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntityType(ResourceLocation resourceLocation, Supplier<BlockEntityType<T>> blockEntityTypeSupplier);
+
+    <T extends Entity> Supplier<EntityType<T>> registerEntityType(ResourceLocation resourceLocation, Supplier<EntityType<T>> entityTypeSupplier);
 }

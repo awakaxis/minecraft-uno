@@ -15,12 +15,12 @@ public class UnoFabric implements ModInitializer {
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
                 UnoRegistry.Items.UNO_ITEM_GROUP_KEY,
-                FabricItemGroup.builder().icon(UnoRegistry.Items.CARD_DECK::getDefaultInstance)
+                FabricItemGroup.builder().icon(UnoRegistry.Items.CARD_DECK.get()::getDefaultInstance)
                         .title(Component.translatable("itemGroup.uno"))
                         .displayItems((itemDisplayParameters, output) -> {
-                            output.accept(UnoRegistry.Items.CARD_DECK);
+                            output.accept(UnoRegistry.Items.CARD_DECK.get());
                             for (int i = 0; i <= 62; i++) {
-                                output.accept(((UnoCardItem)UnoRegistry.Items.UNO_CARD).getWithIndex(i));
+                                output.accept(((UnoCardItem)UnoRegistry.Items.UNO_CARD.get()).getWithIndex(i));
                             }
                         }).build());
     }

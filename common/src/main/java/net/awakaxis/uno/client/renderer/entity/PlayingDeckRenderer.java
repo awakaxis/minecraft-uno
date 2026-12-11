@@ -69,7 +69,7 @@ public class PlayingDeckRenderer extends EntityRenderer<PlayingDeck> {
 
             affine2.translate(0, 0, -j * 0.06f);
 
-            ItemStack itemStack = ((UnoCardItem) UnoRegistry.Items.UNO_CARD).getWithIndex(k);
+            ItemStack itemStack = ((UnoCardItem) UnoRegistry.Items.UNO_CARD.get()).getWithIndex(k);
             this.itemRenderer.renderStatic(itemStack, ItemDisplayContext.FIXED, i, OverlayTexture.NO_OVERLAY, matrices, multiBufferSource, playingDeck.level(), playingDeck.getId());
 
             matrices.popPose();

@@ -82,10 +82,10 @@ public class PlayingDeck extends Entity {
         } else {
             ItemStack itemStack = player.getItemInHand(InteractionHand.MAIN_HAND);
 
-            if (!itemStack.is(UnoRegistry.Items.UNO_CARD)) {
+            if (!itemStack.is(UnoRegistry.Items.UNO_CARD.get())) {
                 if (itemStack.isEmpty()) {
                     int i = popCard();
-                    ItemStack itemStack2 = ((UnoCardItem)UnoRegistry.Items.UNO_CARD).getWithIndex(i);
+                    ItemStack itemStack2 = ((UnoCardItem)UnoRegistry.Items.UNO_CARD.get()).getWithIndex(i);
                     if (!player.getInventory().add(player.getInventory().selected, itemStack2)) {
                         player.drop(itemStack2, false);
                     }
@@ -95,7 +95,7 @@ public class PlayingDeck extends Entity {
                 return InteractionResult.SUCCESS;
             }
 
-            this.pushCard(player, itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX, 0));
+            this.pushCard(player, itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), 0));
             itemStack.shrink(1);
             gameEvent(GameEvent.ENTITY_INTERACT, player);
 
@@ -132,7 +132,7 @@ public class PlayingDeck extends Entity {
             ListTag cardStack = deckContents.getList(CARD_STACK_TAG, Tag.TAG_INT);
             cardStack.forEach(tag -> {
                 IntTag intTag = (IntTag) tag;
-                ItemEntity itemEntity = new ItemEntity(serverLevel, (double) this.blockPosition().getX() + 0.5, (double) this.blockPosition().getY() + 0.5, (double) this.blockPosition().getZ() + 0.5, ((UnoCardItem)UnoRegistry.Items.UNO_CARD).getWithIndex(intTag.getAsInt()));
+                ItemEntity itemEntity = new ItemEntity(serverLevel, (double) this.blockPosition().getX() + 0.5, (double) this.blockPosition().getY() + 0.5, (double) this.blockPosition().getZ() + 0.5, ((UnoCardItem)UnoRegistry.Items.UNO_CARD.get()).getWithIndex(intTag.getAsInt()));
                 itemEntity.setDefaultPickUpDelay();
                 serverLevel.addFreshEntity(itemEntity);
             });
@@ -160,7 +160,7 @@ public class PlayingDeck extends Entity {
     public @Nullable ItemStack getPickResult() {
         CompoundTag deckContents = this.entityData.get(DECK_CONTENTS_ID);
         ListTag cardStack = deckContents.getList(CARD_STACK_TAG, Tag.TAG_INT);
-        return ((UnoCardItem)UnoRegistry.Items.UNO_CARD).getWithIndex(((IntTag)cardStack.getLast()).getAsInt());
+        return ((UnoCardItem)UnoRegistry.Items.UNO_CARD.get()).getWithIndex(((IntTag)cardStack.getLast()).getAsInt());
     }
 
 

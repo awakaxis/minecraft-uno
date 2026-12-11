@@ -27,13 +27,13 @@ public class UnoCardItem extends Item {
 
     public ItemStack getWithIndex(int index) {
         ItemStack itemStack = getDefaultInstance();
-        itemStack.set(UnoRegistry.DataComponentTypes.CARD_INDEX, index);
+        itemStack.set(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), index);
         return itemStack;
     }
 
     @Override
     public @NotNull String getDescriptionId(ItemStack itemStack) {
-        int i = itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX, 0);
+        int i = itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), 0);
         return super.getDescriptionId() + "." + i;
     }
 
@@ -52,7 +52,7 @@ public class UnoCardItem extends Item {
                 if (player != null && player.isCrouching()) {
                     player.getInventory().items.forEach(itemStack1 -> {
                         if (itemStack1.getItem() instanceof UnoCardItem) {
-                            cardDeckBlockEntity.putCard(itemStack1.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX, 0));
+                            cardDeckBlockEntity.putCard(itemStack1.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), 0));
                             itemStack1.shrink(1);
                         }
                     });
@@ -66,13 +66,13 @@ public class UnoCardItem extends Item {
             ItemStack itemStack = useOnContext.getItemInHand();
             Vec3 hitLocation = useOnContext.getClickLocation();
 
-            EntityType<PlayingDeck> entityType = UnoRegistry.EntityTypes.PLAYING_DECK;
+            EntityType<PlayingDeck> entityType = UnoRegistry.EntityTypes.PLAYING_DECK.get();
             CompoundTag compoundTag = new CompoundTag();
             compoundTag.putString("id", EntityType.getKey(entityType).toString());
 
             PlayingDeck playingDeck = (PlayingDeck) EntityType.create(compoundTag, serverLevel).orElseThrow();
             playingDeck.moveTo(hitLocation);
-            playingDeck.pushCard(useOnContext.getPlayer(), itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX, 0));
+            playingDeck.pushCard(useOnContext.getPlayer(), itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), 0));
             playingDeck.gameEvent(GameEvent.ENTITY_PLACE, useOnContext.getPlayer());
             serverLevel.addFreshEntity(playingDeck);
 

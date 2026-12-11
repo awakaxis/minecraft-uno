@@ -54,7 +54,7 @@ public class CardDeckBlock extends BaseEntityBlock {
                 if (cardDeckBlockEntity.getCardCount() == 0) {
                     return InteractionResult.PASS;
                 }
-                ItemStack card = ((UnoCardItem)UnoRegistry.Items.UNO_CARD).getWithIndex(cardDeckBlockEntity.pullCard());
+                ItemStack card = ((UnoCardItem)UnoRegistry.Items.UNO_CARD.get()).getWithIndex(cardDeckBlockEntity.pullCard());
                 if (!player.getInventory().add(player.getInventory().selected, card)) {
                     player.drop(card, false);
                 }
@@ -74,7 +74,7 @@ public class CardDeckBlock extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(pos);
             if (blockEntity instanceof CardDeckBlockEntity cardDeckBlockEntity) {
                 if (itemStack.getItem() instanceof UnoCardItem) {
-                    int i = itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX, 0);
+                    int i = itemStack.getOrDefault(UnoRegistry.DataComponentTypes.CARD_INDEX.get(), 0);
                     cardDeckBlockEntity.putCard(i);
                     itemStack.shrink(1);
                     return ItemInteractionResult.CONSUME;

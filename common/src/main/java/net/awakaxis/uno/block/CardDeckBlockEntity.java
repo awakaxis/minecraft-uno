@@ -33,7 +33,7 @@ public class CardDeckBlockEntity extends BlockEntity {
     }
 
     public CardDeckBlockEntity(BlockPos blockPos, BlockState blockState) {
-        this(UnoRegistry.BlockEntities.CARD_DECK_BLOCK_ENTITY, blockPos, blockState);
+        this(UnoRegistry.BlockEntities.CARD_DECK_BLOCK_ENTITY.get(), blockPos, blockState);
     }
 
     public int getCardCount() {
@@ -130,14 +130,14 @@ public class CardDeckBlockEntity extends BlockEntity {
     protected void applyImplicitComponents(DataComponentInput componentInput) {
         super.applyImplicitComponents(componentInput);
 
-        this.cards = new ArrayList<>(componentInput.getOrDefault(UnoRegistry.DataComponentTypes.CARDS, createPopulatedDeck()));
+        this.cards = new ArrayList<>(componentInput.getOrDefault(UnoRegistry.DataComponentTypes.CARDS.get(), createPopulatedDeck()));
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
 
-        components.set(UnoRegistry.DataComponentTypes.CARDS, this.cards);
+        components.set(UnoRegistry.DataComponentTypes.CARDS.get(), this.cards);
     }
 
     @Override
@@ -158,7 +158,6 @@ public class CardDeckBlockEntity extends BlockEntity {
 
     @Override
     protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider registries) {
-        Constants.LOGGER.info(compoundTag.toString());
         super.loadAdditional(compoundTag, registries);
 
         if (compoundTag.contains(CARDS_TAG)) {

@@ -22,7 +22,7 @@ public abstract class WanderingTraderMixin {
 
         MerchantOffer unoCardOffer = new MerchantOffer(
                 new ItemCost(Items.EMERALD, 15),
-                UnoRegistry.Items.CARD_DECK.getDefaultInstance(),
+                UnoRegistry.Items.CARD_DECK.get().getDefaultInstance(),
                 1, 5, 0.05f
         );
 

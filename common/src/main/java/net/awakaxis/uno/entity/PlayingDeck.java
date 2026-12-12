@@ -23,6 +23,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,6 +35,7 @@ public class PlayingDeck extends Entity {
     public static final String CARD_STACK_TAG = "cardStack";
 
     private long lastHit;
+    private int checkInterval = 0;
 
     public PlayingDeck(EntityType<?> entityType, Level level) {
         super(entityType, level);
@@ -148,6 +150,16 @@ public class PlayingDeck extends Entity {
         ListTag cardStack = deckContents.getList(CARD_STACK_TAG, Tag.TAG_INT);
         if (cardStack.isEmpty()) {
             this.discard();
+            return;
+        }
+
+        if (this.checkInterval++ == 100) {
+            this.checkInterval = 0;
+            AABB box = this.getBoundingBox();
+            AABB queryBox = new AABB(box.minX, box.minY - 1.0E-6, box.minZ, box.maxX, box.minY, box.maxZ);
+            if (this.level().findSupportingBlock(this, queryBox).isEmpty()) {
+                this.kill(); // drop cards
+            }
         }
     }
 

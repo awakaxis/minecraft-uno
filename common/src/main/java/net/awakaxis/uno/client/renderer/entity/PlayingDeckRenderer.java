@@ -43,7 +43,6 @@ public class PlayingDeckRenderer extends EntityRenderer<PlayingDeck> {
         Matrix3f normal = matrices.last().normal();
 
         // apply rotations to make the card flat, and scale down to make the card smaller
-        affine.translate(0f, 0f, 0.05f);
         affine.rotate(Axis.XP.rotationDegrees(90f));
         normal.rotate(Axis.XP.rotationDegrees(90f));
         affine.scale(.4f, .4f, 0.05f);

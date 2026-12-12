@@ -76,7 +76,7 @@ public class UnoRegistry {
     public class EntityTypes {
         public static final Supplier<EntityType<PlayingDeck>> PLAYING_DECK = Services.PLATFORM.registerEntityType(
                 UnoCommon.id("deck"),
-                () -> EntityType.Builder.of(PlayingDeck::new, MobCategory.MISC).sized(0.35f, 0.35f).build("deck")
+                () -> EntityType.Builder.of(PlayingDeck::new, MobCategory.MISC).sized(0.3f, 0.003f).build("deck")
         );
 
         public static void register() {

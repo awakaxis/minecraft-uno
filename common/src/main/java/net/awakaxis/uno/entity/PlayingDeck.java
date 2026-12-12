@@ -16,7 +16,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -31,8 +33,11 @@ public class PlayingDeck extends Entity {
 
     public static final EntityDataAccessor<CompoundTag> DECK_CONTENTS_ID = SynchedEntityData.defineId(PlayingDeck.class, EntityDataSerializers.COMPOUND_TAG);
     public static final EntityDataAccessor<Long> CARD_PLACEMENT_SEED = SynchedEntityData.defineId(PlayingDeck.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Float> HEIGHT_ID = SynchedEntityData.defineId(PlayingDeck.class, EntityDataSerializers.FLOAT);
+
     public static final String CARD_ROTS_TAG = "cardRotations";
     public static final String CARD_STACK_TAG = "cardStack";
+    private static final float CARD_HEIGHT_FACTOR = 0.003f;
 
     private long lastHit;
     private int checkInterval = 0;
@@ -55,6 +60,7 @@ public class PlayingDeck extends Entity {
         cardRots.add(IntTag.valueOf((int) player.getYRot()));
 
         this.entityData.set(DECK_CONTENTS_ID, deckContents, true);
+        setHeight(cardStack.size() * CARD_HEIGHT_FACTOR);
     }
 
     public int popCard() {
@@ -74,7 +80,30 @@ public class PlayingDeck extends Entity {
         cardRots.removeLast();
 
         this.entityData.set(DECK_CONTENTS_ID, deckContents, true);
+        setHeight(cardStack.size() * CARD_HEIGHT_FACTOR);
         return i;
+    }
+
+    private void setHeight(float height) {
+        this.entityData.set(HEIGHT_ID, height);
+    }
+
+    private float getHeight() {
+        return this.entityData.get(HEIGHT_ID);
+    }
+
+    private EntityDimensions getDimensions() {
+        return EntityDimensions.scalable(0.30f, this.getHeight());
+    }
+
+    @Override
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
+        return getDimensions();
+    }
+
+    @Override
+    protected @NotNull AABB makeBoundingBox() {
+        return this.getDimensions().makeBoundingBox(this.position());
     }
 
     @Override
@@ -180,14 +209,25 @@ public class PlayingDeck extends Entity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DECK_CONTENTS_ID, new CompoundTag());
         builder.define(CARD_PLACEMENT_SEED, RandomSource.create().nextLong());
+        builder.define(HEIGHT_ID, CARD_HEIGHT_FACTOR);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (key.equals(HEIGHT_ID)) {
+            setBoundingBox(makeBoundingBox());
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         CompoundTag compoundTag2 = new CompoundTag();
-        compoundTag2.put(CARD_STACK_TAG, compoundTag.getList(CARD_STACK_TAG, Tag.TAG_INT));
+        ListTag cardStack = compoundTag.getList(CARD_STACK_TAG, Tag.TAG_INT);
+        compoundTag2.put(CARD_STACK_TAG, cardStack);
         compoundTag2.put(CARD_ROTS_TAG, compoundTag.getList(CARD_ROTS_TAG, Tag.TAG_INT));
         this.entityData.set(DECK_CONTENTS_ID, compoundTag2);
+        setHeight(cardStack.size() * CARD_HEIGHT_FACTOR);
     }
 
     @Override
